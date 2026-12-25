@@ -10,7 +10,5 @@ class Layer:
             self.neurons.append(n)
 
     def forward(self, inputs):
-        outputs = []
         for i in range(len(self.neurons)):
-            outputs.append(self.neurons[i].forward(inputs))
-        return outputs
+            self.neurons[i].forward(inputs)

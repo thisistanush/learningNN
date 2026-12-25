@@ -12,13 +12,13 @@ class Neuron:
             self.weights.append(random.gauss(0, math.sqrt(2 / neurons_in_past_layer)))
 
     @staticmethod
-    def sigmoid(z):
-        return 1 / (1 + math.exp(-z))
+    def relu(z):
+        return max(0, z)
 
     def forward(self, inputs):
         num = 0
         for i in range(len(inputs)):
             num += self.weights[i] * inputs[i]
         num += self.bias
-        self.neuron_number = self.sigmoid(num)
+        self.neuron_number = self.relu(num)
         return self.neuron_number

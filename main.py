@@ -1,3 +1,5 @@
+from Layer import Layer
+from OutputLayer import OutputLayer
 import random
 
 x_train = []
@@ -8,7 +10,7 @@ y_test = []
 
 rows = []
 
-with open("tumors.csv") as file:
+with open("wine.csv") as file:
     for row in file:
         parts = row.strip().split(",")
         numbers = []
@@ -16,18 +18,32 @@ with open("tumors.csv") as file:
             numbers.append(float(n))
         rows.append(numbers)
 
+random.shuffle(rows)
+
 for row in range(0, int(len(rows) * 0.8)):
     inputs = []
-    for number in range(0, 30):
+    for number in range(0, 13):
         inputs.append(rows[row][number])
     x_train.append(inputs)
-    y_train.append(rows[row][30])
+    y_train.append(rows[row][13:])
 
 for row in range(int(len(rows) * 0.8), len(rows)):
     inputs = []
-    for number in range(0, 30):
+    for number in range(0, 13):
         inputs.append(rows[row][number])
     x_test.append(inputs)
-    y_test.append(rows[row][30])
+    y_test.append(rows[row][13:])
+
+
+layers = [Layer(13, 16), Layer(16, 12), Layer(12, 8), OutputLayer(8, 3)]
+
+for i in range(len(layers)):
+    if (i == 0):
+        layers[i].forward(x_train[0])
+    else:
+        past_numbers = []
+        for neuron in layers[i-1].neurons:
+            past_numbers.append(neuron.neuron_number)
+        layers[i].forward(past_numbers)
 
 
