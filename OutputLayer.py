@@ -46,7 +46,10 @@ class OutputLayer(Layer):
 
         return probs
 
-
+    def backprop(self, actual):
+        for i in range(len(self.neurons)):
+            self.neurons[i].make_box_for_output_layer(actual[i])
+            self.neurons[i].make_changes()
 
 
 
