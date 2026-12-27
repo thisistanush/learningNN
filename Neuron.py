@@ -40,9 +40,7 @@ class Neuron:
     def make_box(self, next_layer_boxes, corresponding_weights):
         for i in range (len(next_layer_boxes)):
             self.box += next_layer_boxes[i] * corresponding_weights[i]
-
         self.box *= self.reluDirivative(self.neuron_number)
-
 
     def make_changes(self, past_layer_neurons):
         self.change_amount.clear()
