@@ -5,6 +5,7 @@ import random
 class Neuron:
 
     def __init__(self, neurons_in_past_layer):
+
         self.neuron_number = 0
         self.weights = []
         self.bias = 0

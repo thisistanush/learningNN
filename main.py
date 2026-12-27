@@ -46,4 +46,24 @@ for i in range(len(layers)):
             past_numbers.append(neuron.neuron_number)
         layers[i].forward(past_numbers)
 
+index = layers[len(layers) - 1].get_guess()
+
+if (index == 0):
+    print("Guess: Barolo")
+elif(index == 1):
+    print("Guess: Grignolino")
+else:
+    print("Guess: Barbera")
+
+index = y_train[0].index(max(y_train[0]))
+
+if (index == 0):
+    print("Actual: Barolo")
+elif(index == 1):
+    print("Actual: Grignolino")
+else:
+    print("Actual: Barbera")
+
+loss = layers[len(layers) - 1].create_loss(y_train[0])
+print("Loss:", loss)
 
