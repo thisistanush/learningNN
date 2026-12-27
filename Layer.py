@@ -12,3 +12,10 @@ class Layer:
     def forward(self, inputs):
         for i in range(len(self.neurons)):
             self.neurons[i].forward(inputs)
+
+    def backprop(self):
+        for i in range(len(self.neurons)):
+            self.neurons[i].make_box()
+
+
+    def backprop_first_hidden_layer(self):
