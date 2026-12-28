@@ -15,6 +15,7 @@ class Neuron:
         self.box = 0
         self.change_amount = []
         self.bias_change = 0
+        self.z = 0
 
     @staticmethod
     def relu(z):
@@ -33,11 +34,12 @@ class Neuron:
         for i in range(len(inputs)):
             num += self.weights[i] * inputs[i]
         num += self.bias
+        self.z = num
         self.neuron_number = self.relu(num)
         return self.neuron_number
 
     def make_box_for_output_layer(self, answer):
-        self.box = 2 * (self.neuron_number - answer) * self.reluDirivative(self.neuron_number)
+        self.box = self.neuron_number - answer
 
     def make_box(self, next_layer_boxes, corresponding_weights):
         self.box = 0

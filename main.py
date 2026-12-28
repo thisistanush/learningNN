@@ -105,7 +105,7 @@ for epoch in range(epochs):
     total_loss = 0
     for i in range(len(x_train)):
         forward(x_train[i])
-        total_loss += layers[3].create_loss(y_train[i])
+        total_loss += layers[len(layers) - 1].create_loss(y_train[i])
         backprop(y_train[i])
         apply_changes(lr)
     if (epoch % 10 == 0):

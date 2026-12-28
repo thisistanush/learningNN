@@ -15,12 +15,11 @@ class OutputLayer(Layer):
         return predicted.index(max(predicted))
 
     def create_loss(self, actual):
-        self.loss = 0
-        for i in range(len(actual)):
-            self.loss += (self.neurons[i].neuron_number - actual[i]) ** 2
+        correct = actual.index(1)
+        self.loss = -math.log(self.neurons[correct].neuron_number)
         return self.loss
 
-    def softmax(logits):
+    def softmax(self, logits):
         if len(logits) == 0:
             return []
 
@@ -50,6 +49,15 @@ class OutputLayer(Layer):
         for i in range(len(self.neurons)):
             self.neurons[i].make_box_for_output_layer(actual[i])
             self.neurons[i].make_changes()
+
+    def forward(self, inputs):
+        super().forward(inputs)
+        logits = []
+        for neuron in self.neurons:
+            logits.append(neuron.z)
+        probs = self.softmax(logits)
+        for i in range(len(self.neurons)):
+            self.neurons[i].neuron_number = probs[i]
 
 
 
