@@ -34,38 +34,7 @@ for row in range(int(len(rows) * 0.8), len(rows)):
     x_test.append(inputs)
     y_test.append(rows[row][13:])
 
-
 layers = [Layer(13, 16), Layer(16, 12), Layer(12, 8), OutputLayer(8, 3)]
-
-for i in range(len(layers)):
-    if (i == 0):
-        layers[i].forward(x_train[0])
-    else:
-        past_numbers = []
-        for neuron in layers[i-1].neurons:
-            past_numbers.append(neuron.neuron_number)
-        layers[i].forward(past_numbers)
-
-index = layers[len(layers) - 1].get_guess()
-
-if (index == 0):
-    print("Guess: Barolo")
-elif(index == 1):
-    print("Guess: Grignolino")
-else:
-    print("Guess: Barbera")
-
-index = y_train[0].index(max(y_train[0]))
-
-if (index == 0):
-    print("Actual: Barolo")
-elif(index == 1):
-    print("Actual: Grignolino")
-else:
-    print("Actual: Barbera")
-
-loss = layers[len(layers) - 1].create_loss(y_train[0])
-print("Loss:", loss)
 
 def forward(inputs):
     for i in range(len(layers)):
@@ -88,15 +57,6 @@ def apply_changes(lr):
     for layer in layers:
         layer.apply_changes(lr)
 
-
-forward(x_train[0])
-print("Loss before:", layers[3].create_loss(y_train[0]))
-
-backprop(y_train[0])
-apply_changes(0.01)
-
-forward(x_train[0])
-print("Loss after:", layers[3].create_loss(y_train[0]))
 
 epochs = 100
 lr = 0.001
